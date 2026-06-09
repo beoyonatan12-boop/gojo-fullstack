@@ -1,0 +1,149 @@
+/* ============================================
+   ABOUT.CSS — Footer / About Section
+   Brand: #5c4636 (Brown) | #e6cca7 (Cream)
+   ============================================ */
+
+.site-footer {
+  background-color: var(--brand-brown-dark, #3d2d22);
+  color: var(--brand-cream, #e6cca7);
+  font-family: var(--font-body, 'Jost', sans-serif);
+}
+
+/* Top footer area */
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 6% 4rem;
+}
+
+/* Brand column */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.footer-logo {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 6px;
+  color: var(--brand-cream, #e6cca7);
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(230, 204, 167, 0.55);
+  max-width: 240px;
+}
+
+/* Columns grid */
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.footer-section h3 {
+  font-family: var(--font-body, 'Jost', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(230, 204, 167, 0.5);
+  margin-bottom: 1.5rem;
+}
+
+.footer-section address {
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(230, 204, 167, 0.65);
+}
+
+/* Quick links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-links a,
+.contact-info a {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(230, 204, 167, 0.65);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+.footer-links a:hover,
+.contact-info a:hover {
+  color: var(--brand-cream, #e6cca7);
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-info p {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(230, 204, 167, 0.65);
+}
+
+/* Bottom bar */
+.footer-bottom {
+  border-top: 1px solid rgba(230, 204, 167, 0.08);
+  padding: 1.5rem 6%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: rgba(230, 204, 167, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 4rem 5% 3rem;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-cols {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    padding: 1.5rem 5%;
+  }
+}

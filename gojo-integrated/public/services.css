@@ -1,0 +1,164 @@
+/* ============================================
+   SERVICES.CSS — Services Section
+   Brand: #5c4636 (Brown) | #e6cca7 (Cream)
+   ============================================ */
+
+/* Shared section header style */
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-header.centered {
+  text-align: center;
+}
+
+.section-label {
+  display: block;
+  font-family: var(--font-body, 'Jost', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--brand-brown-mid, #7a5c47);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  color: var(--brand-brown, #5c4636);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+/* --- Services Section Layout --- */
+.services-section {
+  padding: 7rem 6%;
+  background-color: var(--brand-cream-light, #f5ede0);
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1100px;
+  width: 100%;
+}
+
+/* Grid */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5px;
+  background-color: rgba(92, 70, 54, 0.12);
+  border: 1.5px solid rgba(92, 70, 54, 0.12);
+}
+
+/* Cards */
+.service-card {
+  background-color: var(--brand-cream-light, #f5ede0);
+  padding: 3rem 2.5rem;
+  position: relative;
+  transition: background-color 0.4s ease;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  background-color: var(--brand-brown, #5c4636);
+}
+
+.service-card:hover h3,
+.service-card:hover p,
+.service-card:hover .service-number {
+  color: var(--brand-cream, #e6cca7);
+}
+
+.service-card:hover .geometric-icon {
+  background-color: var(--brand-cream, #e6cca7);
+}
+
+/* Service number */
+.service-number {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--brand-brown-mid, #7a5c47);
+  margin-bottom: 2rem;
+  transition: color 0.4s ease;
+}
+
+/* Geometric icons */
+.geometric-icon {
+  background-color: var(--brand-brown, #5c4636);
+  margin-bottom: 1.75rem;
+  transition: background-color 0.4s ease;
+}
+
+.geometric-icon.square {
+  width: 28px;
+  height: 28px;
+}
+
+.geometric-icon.diamond {
+  width: 24px;
+  height: 24px;
+  transform: rotate(45deg);
+  margin-left: 4px;
+}
+
+.geometric-icon.circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+/* Card text */
+.service-card h3 {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--brand-brown, #5c4636);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  transition: color 0.4s ease;
+}
+
+.service-card p {
+  font-family: var(--font-body, 'Jost', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-muted, #8a7060);
+  margin: 0;
+  transition: color 0.4s ease;
+}
+
+.card-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--brand-cream, #e6cca7);
+  transition: width 0.4s ease;
+}
+
+.service-card:hover .card-line {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .services-section {
+    padding: 5rem 5%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    padding: 2.5rem 2rem;
+  }
+}

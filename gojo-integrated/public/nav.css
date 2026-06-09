@@ -1,0 +1,198 @@
+/* ============================================
+   NAV.CSS — Gojo Wedding Planner Navigation
+   Brand: #5c4636 (Brown) | #e6cca7 (Cream)
+   ============================================ */
+
+:root {
+  --brand-brown: #5c4636;
+  --brand-cream: #e6cca7;
+  --brand-cream-light: #f5ede0;
+  --brand-brown-dark: #3d2d22;
+  --brand-brown-mid: #7a5c47;
+  --text-body: #3d2d22;
+  --text-muted: #8a7060;
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 6%;
+  background-color: var(--brand-cream-light);
+  border-bottom: 1px solid rgba(92, 70, 54, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+header.scrolled {
+  background-color: rgba(245, 237, 224, 0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 24px rgba(92, 70, 54, 0.08);
+}
+
+/* Logo */
+.logo a {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--brand-brown);
+  text-decoration: none;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+/* Desktop Nav */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--brand-brown);
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--brand-brown);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* CTA Nav Button */
+nav a.nav-cta {
+  background-color: var(--brand-brown);
+  color: var(--brand-cream);
+  padding: 0.65rem 1.6rem;
+  letter-spacing: 1.5px;
+  transition: var(--transition);
+}
+
+nav a.nav-cta::after {
+  display: none;
+}
+
+nav a.nav-cta:hover {
+  background-color: var(--brand-brown-dark);
+  color: var(--brand-cream);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(92, 70, 54, 0.25);
+}
+
+/* Hamburger — hidden on desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* ============================================
+   MOBILE (768px and below)
+   ============================================ */
+@media (max-width: 768px) {
+  header {
+    padding: 1.2rem 5%;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+  }
+
+  .menu-toggle span {
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--brand-brown);
+    transition: var(--transition);
+    transform-origin: center;
+  }
+
+  nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--brand-cream-light);
+    border-top: 1px solid rgba(92, 70, 54, 0.1);
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s ease-in-out;
+    box-shadow: 0 12px 30px rgba(92, 70, 54, 0.08);
+  }
+
+  nav a {
+    width: 100%;
+    text-align: center;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(92, 70, 54, 0.06);
+    font-size: 0.8rem;
+  }
+
+  nav a::after {
+    display: none;
+  }
+
+  nav a.nav-cta {
+    width: 80%;
+    margin: 1.2rem auto;
+    text-align: center;
+    display: block;
+  }
+
+  nav.active {
+    max-height: 420px;
+  }
+
+  /* Animate hamburger → X */
+  .menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
